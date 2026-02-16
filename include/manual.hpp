@@ -5,36 +5,39 @@
 #include <vector>
 #include <memory>
 #include <stdexcept>
+#include <sstream>
 using namespace std;
 
 #define wall cout << "------------------------------------------" << endl
 
-namespace command_starters {
-    constexpr char CREATE_NORMAL_TABLE_STARTER[] = "create_table";
-    constexpr char CREATE_ENHANCED_TABLE_STARTER[] = "create_enhanced_table";
-    constexpr char DROP_TABLE_STARTER[] = "drop_table";
-    constexpr char INSERT_TO_TABLE_STARTER[] = "insert";
-    constexpr char UPDATE_TABLE_STARTER[] = "update";
-    constexpr char SEARCH_IN_TABLE_STARTER[] = "select";
+namespace Starters {
+    const string CREATE_NORMAL_TABLE_STARTER = "create_table";
+    const string CREATE_ENHANCED_TABLE_STARTER = "create_enhanced_table";
+    const string DROP_TABLE_STARTER = "drop_table";
+    const string INSERT_TO_TABLE_STARTER = "insert";
+    const string UPDATE_TABLE_STARTER = "update";
+    const string SEARCH_IN_TABLE_STARTER = "select";
 }
 
-namespace responses {
+namespace Responses {
 
-    namespace errors {
-        constexpr char DUPLICATE_TABLE_NAME_ERR[] = "Error: A table with this name already exists\n";
-        constexpr char DUPLICATE_FIELD_NAME_ERR[] = "Error: Duplicate field name in table definition\n";
-        inline string TABLE_DOES_NOT_EXISTS_ERR(const string& table_name) {return "Error: Table " + table_name + " does not exist\n";}
-        constexpr char MISSING_REQ_FIELD_VAL_ERR[] = "Error: Missing value for required field\n";
-        constexpr char DUPLICATE_REQ_FIELD_VAL_ERR[] = "Error: Duplicate value for required field\n";
-        constexpr char RECORD_MISMATCH_ERR[] = "Error: No matching records found\n";
+    namespace Errors {
+        inline string TABLE_DOES_NOT_EXISTS_ERR_MSG(const string& table_name) { return "Error: Table " + table_name + " does not exist"; }
+        const string DUPLICATE_TABLE_NAME_ERR_MSG = "Error: A table with this name already exists";
+        const string DUPLICATE_FIELD_NAME_ERR_MSG = "Error: Duplicate field name in table definition";
+        const string MISSING_REQ_FIELD_VAL_ERR_MSG = "Error: Missing value for required field";
+        const string DUPLICATE_REQ_FIELD_VAL_ERR_MSG = "Error: Duplicate value for required field";
+        const string RECORD_MISMATCH_ERR_MSG = "Error: No matching records found";
+        const string UNKNOWN_COMMAND = "Error: Unknown Command";
     }
     
-    namespace successes {
-        inline string TABLE_CREATED(const string& table_name) {return "Success: Table " + table_name + " created successfully\n";}
-        inline string TABLE_DELETED(const string& table_name) {return "Success: Table " + table_name + " deleted successfully\n";}
-        constexpr char RECORD_INSERTED[] = "Success: Record inserted into table successfully\n";
-        constexpr char RECORD_UPDATED[] = "Success: Record updated in table\n";
+    namespace Successes {
+        inline string TABLE_CREATED_MSG(const string& table_name) { return "Success: Table " + table_name + " created successfully"; }
+        inline string TABLE_DELETED_MSG(const string& table_name) { return "Success: Table " + table_name + " deleted successfully"; }
+        const string RECORD_INSERTED_MSG = "Success: Record inserted into table successfully";
+        const string RECORD_UPDATED_MSG = "Success: Record updated in table";
     }
+
 }
 
 #endif
