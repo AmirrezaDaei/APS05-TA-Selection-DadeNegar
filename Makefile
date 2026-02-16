@@ -22,4 +22,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
 
-.PHONY: all clean run test
+run:
+	@./$(TARGET)
+
+.PHONY: all clean run
