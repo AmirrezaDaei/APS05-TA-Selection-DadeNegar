@@ -16,6 +16,7 @@ class CliHandler {
         void handleInsertToTable(istringstream& iss);
         void handleUpdateTable(istringstream& iss);
         void handleSearchInTable(istringstream& iss);
+
     public:
         CliHandler(shared_ptr<DadeNegar> data_base_) : data_base(data_base_) {}
         void run();

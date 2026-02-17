@@ -6,17 +6,29 @@
 #include <memory>
 #include <stdexcept>
 #include <sstream>
+#include <string>
+#include <vector>
 using namespace std;
 
 #define wall cout << "------------------------------------------" << endl
 
-namespace Starters {
-    const string CREATE_NORMAL_TABLE_STARTER = "create_table";
-    const string CREATE_ENHANCED_TABLE_STARTER = "create_enhanced_table";
-    const string DROP_TABLE_STARTER = "drop_table";
-    const string INSERT_TO_TABLE_STARTER = "insert";
-    const string UPDATE_TABLE_STARTER = "update";
-    const string SEARCH_IN_TABLE_STARTER = "select";
+namespace PromptKeywords {
+
+    namespace Starters {
+        const string CREATE_NORMAL_TABLE_STARTER = "create_table";
+        const string CREATE_ENHANCED_TABLE_STARTER = "create_enhanced_table";
+        const string DROP_TABLE_STARTER = "drop_table";
+        const string INSERT_TO_TABLE_STARTER = "insert";
+        const string UPDATE_TABLE_STARTER = "update";
+        const string SEARCH_IN_TABLE_STARTER = "select";
+    }
+
+    namespace Clauses {
+        const string INTO = "into";
+        const string WHERE = "where";
+        const string SET = "set";
+        const string FROM = "from";
+    }
 }
 
 namespace Responses {
@@ -39,5 +51,14 @@ namespace Responses {
     }
 
 }
+
+namespace Parse {
+    vector<string> split(const string& input, const char& delimiter);
+    const char FIELD_DELIMITER = ';';
+    const char VALUE_DELIMITER = ':';
+    const char WORD_DELIMITER = ' ';
+}
+
+
 
 #endif
