@@ -66,3 +66,11 @@ vector<vector<string>> CliHandler::gatherTableData(istringstream& iss, const cha
     
     return table_data;
 }
+
+void CliHandler::handleDropTable(istringstream& iss) {
+    string table_name;
+    getline(iss, table_name);
+
+    // data_base->DropTable(table_name)
+}
+
