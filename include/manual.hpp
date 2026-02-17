@@ -12,6 +12,9 @@ using namespace std;
 
 #define wall cout << "------------------------------------------" << endl
 
+const int WHERE_TOKEN_COUNT = 3;
+const int SET_TOKEN_COUNT = 2;
+
 namespace PromptKeywords {
 
     namespace Starters {

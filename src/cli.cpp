@@ -15,7 +15,7 @@ void CliHandler::run() {
             else if(starter == PromptKeywords::Starters::INSERT_TO_TABLE_STARTER)
                 handleInsertToTable(iss);
             else if(starter == PromptKeywords::Starters::UPDATE_TABLE_STARTER)
-                ;// handleUpdateTable(iss);
+                handleUpdateTable(iss);
             else if(starter == PromptKeywords::Starters::SEARCH_IN_TABLE_STARTER)
                 ;// handleSearchInTable(iss);
             else
@@ -86,4 +86,32 @@ void CliHandler::handleInsertToTable(istringstream& iss) {
     table_data = gatherTableData(iss, Parse::FIELD_DELIMITER, Parse::VALUE_DELIMITER);
 
     // data_base->insertToTable(table_name, table_data);
+}
+
+void CliHandler::handleUpdateTable(istringstream& iss) {
+    string table_name, prompt_keyword, where_str, set_str;
+    vector<string> where_data, set_data;
+    getline(iss, table_name, Parse::WORD_DELIMITER);
+
+    getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
+    if(prompt_keyword != PromptKeywords::Clauses::WHERE) 
+        throw(UnknownCommand());
+
+    for(int i = 0; i < WHERE_TOKEN_COUNT; i++) {
+        string token;
+        getline(iss, token, Parse::WORD_DELIMITER);
+        where_data.push_back(token);
+    }
+
+    getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
+    if(prompt_keyword != PromptKeywords::Clauses::SET) 
+        throw(UnknownCommand());
+
+    for(int i = 0; i < SET_TOKEN_COUNT; i++) {
+        string token;
+        getline(iss, token, Parse::WORD_DELIMITER);
+        set_data.push_back(token);
+    }
+
+    // data_base->updateTable(table_name, where_data, set_data);
 }
