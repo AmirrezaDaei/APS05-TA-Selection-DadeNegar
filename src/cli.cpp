@@ -11,9 +11,9 @@ void CliHandler::run() {
             else if(starter == PromptKeywords::Starters::CREATE_ENHANCED_TABLE_STARTER)
                 handleCreateEnhancedTable(iss);
             else if(starter == PromptKeywords::Starters::DROP_TABLE_STARTER)
-                ;// handleDropTable(iss);
+                handleDropTable(iss);
             else if(starter == PromptKeywords::Starters::INSERT_TO_TABLE_STARTER)
-                ;// handleInsertToTable(iss);
+                handleInsertToTable(iss);
             else if(starter == PromptKeywords::Starters::UPDATE_TABLE_STARTER)
                 ;// handleUpdateTable(iss);
             else if(starter == PromptKeywords::Starters::SEARCH_IN_TABLE_STARTER)
@@ -74,3 +74,16 @@ void CliHandler::handleDropTable(istringstream& iss) {
     // data_base->DropTable(table_name)
 }
 
+void CliHandler::handleInsertToTable(istringstream& iss) {
+    string table_name, prompt_keyword;
+    vector<vector<string>> table_data;
+    getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
+
+    if(prompt_keyword != PromptKeywords::Clauses::INTO) 
+        throw(UnknownCommand());
+
+    getline(iss, table_name, Parse::WORD_DELIMITER);
+    table_data = gatherTableData(iss, Parse::FIELD_DELIMITER, Parse::VALUE_DELIMITER);
+
+    // data_base->insertToTable(table_name, table_data);
+}
