@@ -33,6 +33,7 @@ class Table {
         Table(const string& table_name,const vector<vector<string>>& table_data);
         virtual void insertData(const vector<vector<string>>& data);
         void update(const vector<string>& where_data, const vector<string>& set_data);
+        vector<vector<string>> search(const vector<string>& from_data, const vector<string>& where_data);
 
         void printFields() {
             for(auto& i : fields)

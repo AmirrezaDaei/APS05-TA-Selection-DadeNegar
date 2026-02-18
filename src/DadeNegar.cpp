@@ -34,6 +34,17 @@ void DadeNegar::insertToTable(const string& table_name, const vector<vector<stri
 }
 
 void DadeNegar::updateTable(const string& table_name, const vector<string>& where_data, const vector<string>& set_data) {
+    if(!tables.count(table_name))
+        throw TableDoesNotExistException(table_name);
+
     auto table = tables.find(table_name)->second;
     (*table).update(where_data, set_data);
+}
+
+vector<vector<string>> DadeNegar::searchInTable(const string& table_name, const vector<string>& from_data, const vector<string>& where_data) {
+    if(!tables.count(table_name))
+        throw TableDoesNotExistException(table_name);
+
+    auto table = tables.find(table_name)->second;
+    return (*table).search(from_data, where_data);
 }

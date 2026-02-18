@@ -17,6 +17,7 @@ class CliHandler {
         void handleUpdateTable(istringstream& iss); 
         void handleSearchInTable(istringstream& iss);
         vector<vector<string>> gatherTableData(istringstream& iss, const char& delimiter1, const char& delimiter2);
+        void printResult(const vector<vector<string>>& result);
 
     public:
         CliHandler();

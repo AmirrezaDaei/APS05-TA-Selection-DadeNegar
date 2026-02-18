@@ -148,7 +148,19 @@ void CliHandler::handleSearchInTable(istringstream& iss) {
         where_data.push_back(token);
     }
 
-    // table_data->searchInTable(table_name, from_data, where_data);
+    auto result = data_base->searchInTable(table_name, from_data, where_data);
+    printResult(result);
 }
+
+void CliHandler::printResult(const vector<vector<string>>& result) {
+    for(unsigned int i = 1; i <= result.size(); i++) {
+        cout << i << ". " << result[i - 1][0];
+        for(unsigned int j = 1; j < result[i - 1].size(); j++) {
+            cout << " : " << result[i - 1][j];
+        }
+        cout << endl;
+    }
+}
+
 
 // Note: I assumed you can give an unknown command

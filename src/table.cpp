@@ -91,7 +91,7 @@ bool Table::hasRecordWithCondition(const string& field_type, const string& field
             int recordValue;
             int inputValue;
             recordValue = stoi(recordValueStr);
-            inputValue  = stoi(value);
+            inputValue = stoi(value);
 
             if (op == Operators::EQUAL) {
                 if (recordValue == inputValue)
@@ -154,4 +154,35 @@ void Table::update(const vector<string>& where_data, const vector<string>& set_d
             record->at(field_name) = field_val;
         }
     }
+    printValues(); //test
+}
+
+vector<vector<string>> Table::search(const vector<string>& from_data, const vector<string>& where_data) {
+    vector<vector<string>> data;
+    string lhs = where_data[0];
+    string rhs = where_data[2];
+    string op = where_data[1];
+    auto it = std::find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
+            return field->name == lhs;
+        }
+    );
+    string field_type = (*it)->type;
+    cout << "field_type: " << field_type << endl;
+    for(const auto& record : records) {
+        if(hasRecordWithCondition(field_type, lhs, rhs, op)) {
+            vector<string> row;
+            for (const auto& request : from_data) {
+                try {
+                    row.push_back(record->at(request));
+                }
+                catch (const out_of_range&) {
+                    continue;
+                }
+            }
+            data.push_back(row);
+        }
+    }
+    if(data.empty())
+        throw RecordMismatchException();
+    return data;
 }
