@@ -50,10 +50,10 @@ class UnknownCommand : public AppException {
             : AppException(Responses::Errors::UNKNOWN_COMMAND_ERR_MSG) {}
 };
 
-class MoreThanOneRequiredField : public AppException {
+class OneRequiredFieldNeededException : public AppException {
     public:
-        MoreThanOneRequiredField()
-            : AppException(Responses::Errors::MORE_THAN_ONE_REQ_FIELD_ERR_MSG) {}
+        OneRequiredFieldNeededException()
+            : AppException(Responses::Errors::ONE_REQ_FIELD_NEEDED_ERR_MSG) {}
 };
 
 

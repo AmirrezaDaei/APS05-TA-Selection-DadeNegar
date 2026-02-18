@@ -24,3 +24,11 @@ void DadeNegar::dropTable(const string& table_name) {
 
     tables.erase(it);
 }
+
+void DadeNegar::insertToTable(const string& table_name, const vector<vector<string>>& table_data) {
+    if(!tables.count(table_name))
+        throw TableDoesNotExistException(table_name);
+    
+    auto table = tables.find(table_name)->second;
+    (*table).insertData(table_data);
+}

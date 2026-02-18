@@ -1,6 +1,5 @@
 #ifndef MANUAL_HPP
 #define MANUAL_HPP
-#pragma once
 
 #include <iostream>
 #include <vector>
@@ -18,7 +17,7 @@ using namespace std;
 
 const int WHERE_TOKEN_COUNT = 3;
 const int SET_TOKEN_COUNT = 2;
-const int MAX_REQ_FIELD_IN_ENHANCED_TABLE = 1;
+const int REQ_FIELDS_COUNT_IN_ENHANCED_TABLE = 1;
 
 namespace PromptKeywords {
     
@@ -50,7 +49,7 @@ namespace Responses {
         const string DUPLICATE_REQ_FIELD_VAL_ERR_MSG = "Error: Duplicate value for required field";
         const string RECORD_MISMATCH_ERR_MSG = "Error: No matching records found";
         const string UNKNOWN_COMMAND_ERR_MSG = "Error: Unknown Command"; // optional
-        const string MORE_THAN_ONE_REQ_FIELD_ERR_MSG = "Error: More than one required field given in table definition"; // optioanl
+        const string ONE_REQ_FIELD_NEEDED_ERR_MSG = "Error: One required field needed in table definition"; // optioanl
     }
     
     namespace Successes {

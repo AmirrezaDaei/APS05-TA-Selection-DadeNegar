@@ -13,6 +13,7 @@ class DadeNegar {
         void createNormalTable(const string& table_name,const vector<vector<string>>& table_data);
         void createEnhancedTable(const string& table_name,const vector<vector<string>>& table_data);
         void dropTable(const string& table_name);
+        void insertToTable(const string& table_name, const vector<vector<string>>& table_data);
 };
 
 #endif

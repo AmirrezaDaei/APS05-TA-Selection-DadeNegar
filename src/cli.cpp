@@ -92,7 +92,8 @@ void CliHandler::handleInsertToTable(istringstream& iss) {
     getline(iss, table_name, Parse::WORD_DELIMITER);
     table_data = gatherTableData(iss, Parse::FIELD_DELIMITER, Parse::VALUE_DELIMITER);
 
-    // data_base->insertToTable(table_name, table_data);
+    data_base->insertToTable(table_name, table_data);
+    cout << Responses::Successes::RECORD_INSERTED_MSG << endl;
 }
 
 void CliHandler::handleUpdateTable(istringstream& iss) {
@@ -121,6 +122,7 @@ void CliHandler::handleUpdateTable(istringstream& iss) {
     }
 
     // data_base->updateTable(table_name, where_data, set_data);
+    cout << Responses::Successes::RECORD_UPDATED_MSG << endl;
 }
 
 void CliHandler::handleSearchInTable(istringstream& iss) {
@@ -130,17 +132,11 @@ void CliHandler::handleSearchInTable(istringstream& iss) {
     getline(iss, from_str, Parse::WORD_DELIMITER);
     from_data = Parse::split(from_str, Parse::FIELD_DELIMITER);
 
-    for(auto& i : from_data)
-        cout << "'" << i << "'";
-    cout << endl;
-
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
     if(prompt_keyword != PromptKeywords::Clauses::FROM) 
         throw UnknownCommand();
     
     getline(iss, table_name, Parse::WORD_DELIMITER);
-    
-    cout << table_name << endl;
     
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
     if(prompt_keyword != PromptKeywords::Clauses::WHERE) 
@@ -152,9 +148,7 @@ void CliHandler::handleSearchInTable(istringstream& iss) {
         where_data.push_back(token);
     }
 
-    for(auto& i : where_data)
-        cout << "'" << i << "'";
-    cout << endl;
-
     // table_data->searchInTable(table_name, from_data, where_data);
 }
+
+// Note: I assumed you can give an unknown command
