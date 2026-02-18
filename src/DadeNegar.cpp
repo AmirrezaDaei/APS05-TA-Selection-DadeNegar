@@ -1,6 +1,6 @@
 #include "DadeNegar.hpp"
 
-void DadeNegar::CreateNormalTable(const string& table_name,const vector<vector<string>>& table_data) {
+void DadeNegar::createNormalTable(const string& table_name,const vector<vector<string>>& table_data) {
     if(tables.count(table_name))
         throw DuplicateTableNameException();
 
@@ -8,10 +8,19 @@ void DadeNegar::CreateNormalTable(const string& table_name,const vector<vector<s
     tables.insert({table_name, table});
 } 
 
-void DadeNegar::CreateEnhancedTable(const string& table_name,const vector<vector<string>>& table_data) {
+void DadeNegar::createEnhancedTable(const string& table_name,const vector<vector<string>>& table_data) {
     if(tables.count(table_name))
         throw DuplicateTableNameException();
 
     shared_ptr<Table> table = make_shared<EnhancedTable>(table_name, table_data);
     tables.insert({table_name, table});
+}
+
+void DadeNegar::dropTable(const string& table_name) {
+    auto it = tables.find(table_name);
+
+    if(it == tables.end())
+        throw TableDoesNotExistException(table_name);
+
+    tables.erase(it);
 }

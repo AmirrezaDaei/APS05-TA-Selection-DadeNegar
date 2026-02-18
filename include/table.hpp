@@ -14,7 +14,7 @@ struct FieldSchema {
     FieldSchema(const string& name_, const string& type_, const string& required_) : name(name_), type(type_) {
         if(required_ == "optional")
             required = false;
-        else if (required_ == "required")
+        else if(required_ == "required")
             required = true;
         else
             throw UnknownCommand();

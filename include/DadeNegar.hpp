@@ -10,9 +10,9 @@ class DadeNegar {
         map<string, shared_ptr<Table>> tables;
     public:
         DadeNegar() = default;
-        void CreateNormalTable(const string& table_name,const vector<vector<string>>& table_data);
-        void CreateEnhancedTable(const string& table_name,const vector<vector<string>>& table_data);
-
+        void createNormalTable(const string& table_name,const vector<vector<string>>& table_data);
+        void createEnhancedTable(const string& table_name,const vector<vector<string>>& table_data);
+        void dropTable(const string& table_name);
 };
 
 #endif
