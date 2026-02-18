@@ -1,5 +1,9 @@
 #include "cli.hpp"
 
+CliHandler::CliHandler() {
+    data_base = make_shared<DadeNegar>();
+}
+
 void CliHandler::run() {
     string input;
     while(getline(cin, input)) {
@@ -41,8 +45,9 @@ void CliHandler::handleCreateNormalTable(istringstream& iss) {
     getline(iss, table_name, Parse::WORD_DELIMITER);
     table_data = gatherTableData(iss, Parse::FIELD_DELIMITER, Parse::WORD_DELIMITER);
 
-    // data_base->CreateNormalTable(table_name, table_data);
-}
+    data_base->CreateNormalTable(table_name, table_data);
+    cout << Responses::Successes::TABLE_CREATED_MSG(table_name) << endl;
+} 
 
 void CliHandler::handleCreateEnhancedTable(istringstream& iss){
     string table_name;

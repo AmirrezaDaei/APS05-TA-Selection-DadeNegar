@@ -8,6 +8,8 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <map>
+#include <set>
 using namespace std;
 
 #define wall cout << "------------------------------------------" << endl
@@ -15,8 +17,19 @@ using namespace std;
 const int WHERE_TOKEN_COUNT = 3;
 const int SET_TOKEN_COUNT = 2;
 
-namespace PromptKeywords {
 
+namespace ValueType {
+    string STRING = "string";
+    string INT = "int";
+}
+
+namespace FieldType {
+    string REQUIRED = "required";
+    string OPTIONAL = "optional";
+}
+
+namespace PromptKeywords {
+    
     namespace Starters {
         const string CREATE_NORMAL_TABLE_STARTER = "create_table";
         const string CREATE_ENHANCED_TABLE_STARTER = "create_enhanced_table";
@@ -61,7 +74,5 @@ namespace Parse {
     const char VALUE_DELIMITER = ':';
     const char WORD_DELIMITER = ' ';
 }
-
-
 
 #endif
