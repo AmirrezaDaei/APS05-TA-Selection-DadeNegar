@@ -1,5 +1,6 @@
 #ifndef MANUAL_HPP
 #define MANUAL_HPP
+#pragma once
 
 #include <iostream>
 #include <vector>
@@ -10,23 +11,14 @@
 #include <vector>
 #include <map>
 #include <set>
+#include <algorithm>
 using namespace std;
 
 #define wall cout << "------------------------------------------" << endl
 
 const int WHERE_TOKEN_COUNT = 3;
 const int SET_TOKEN_COUNT = 2;
-
-
-namespace ValueType {
-    string STRING = "string";
-    string INT = "int";
-}
-
-namespace FieldType {
-    string REQUIRED = "required";
-    string OPTIONAL = "optional";
-}
+const int MAX_REQ_FIELD_IN_ENHANCED_TABLE = 1;
 
 namespace PromptKeywords {
     
@@ -45,6 +37,7 @@ namespace PromptKeywords {
         const string SET = "set";
         const string FROM = "from";
     }
+
 }
 
 namespace Responses {
@@ -56,7 +49,8 @@ namespace Responses {
         const string MISSING_REQ_FIELD_VAL_ERR_MSG = "Error: Missing value for required field";
         const string DUPLICATE_REQ_FIELD_VAL_ERR_MSG = "Error: Duplicate value for required field";
         const string RECORD_MISMATCH_ERR_MSG = "Error: No matching records found";
-        const string UNKNOWN_COMMAND = "Error: Unknown Command";
+        const string UNKNOWN_COMMAND_ERR_MSG = "Error: Unknown Command"; // optional
+        const string MORE_THAN_ONE_REQ_FIELD_ERR_MSG = "Error: More than one required field given in table definition"; // optioanl
     }
     
     namespace Successes {

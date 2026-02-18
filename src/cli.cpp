@@ -23,7 +23,7 @@ void CliHandler::run() {
             else if(starter == PromptKeywords::Starters::SEARCH_IN_TABLE_STARTER)
                 handleSearchInTable(iss);
             else
-                throw(UnknownCommand());
+                throw UnknownCommand();
         }
         catch(const AppException& ex) {
             cin.clear();
@@ -56,7 +56,8 @@ void CliHandler::handleCreateEnhancedTable(istringstream& iss){
     getline(iss, table_name, Parse::WORD_DELIMITER);
     table_data = gatherTableData(iss, Parse::FIELD_DELIMITER, Parse::WORD_DELIMITER);
 
-    // data_base->CreateEnhancedTable(table_name, table_data);
+    data_base->CreateEnhancedTable(table_name, table_data);
+    cout << Responses::Successes::TABLE_CREATED_MSG(table_name) << endl;
 }
 
 vector<vector<string>> CliHandler::gatherTableData(istringstream& iss, const char& delimiter1, const char& delimiter2) {
@@ -85,7 +86,7 @@ void CliHandler::handleInsertToTable(istringstream& iss) {
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
 
     if(prompt_keyword != PromptKeywords::Clauses::INTO) 
-        throw(UnknownCommand());
+        throw UnknownCommand();
 
     getline(iss, table_name, Parse::WORD_DELIMITER);
     table_data = gatherTableData(iss, Parse::FIELD_DELIMITER, Parse::VALUE_DELIMITER);
@@ -100,7 +101,7 @@ void CliHandler::handleUpdateTable(istringstream& iss) {
 
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
     if(prompt_keyword != PromptKeywords::Clauses::WHERE) 
-        throw(UnknownCommand());
+        throw UnknownCommand();
 
     for(int i = 0; i < WHERE_TOKEN_COUNT; i++) {
         string token;
@@ -110,7 +111,7 @@ void CliHandler::handleUpdateTable(istringstream& iss) {
 
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
     if(prompt_keyword != PromptKeywords::Clauses::SET) 
-        throw(UnknownCommand());
+        throw UnknownCommand();
 
     for(int i = 0; i < SET_TOKEN_COUNT; i++) {
         string token;
@@ -134,7 +135,7 @@ void CliHandler::handleSearchInTable(istringstream& iss) {
 
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
     if(prompt_keyword != PromptKeywords::Clauses::FROM) 
-        throw(UnknownCommand());
+        throw UnknownCommand();
     
     getline(iss, table_name, Parse::WORD_DELIMITER);
     
@@ -142,7 +143,7 @@ void CliHandler::handleSearchInTable(istringstream& iss) {
     
     getline(iss, prompt_keyword, Parse::WORD_DELIMITER);
     if(prompt_keyword != PromptKeywords::Clauses::WHERE) 
-        throw(UnknownCommand());
+        throw UnknownCommand();
 
     for(int i = 0; i < WHERE_TOKEN_COUNT; i++) {
         string token;

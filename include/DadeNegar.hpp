@@ -11,6 +11,7 @@ class DadeNegar {
     public:
         DadeNegar() = default;
         void CreateNormalTable(const string& table_name,const vector<vector<string>>& table_data);
+        void CreateEnhancedTable(const string& table_name,const vector<vector<string>>& table_data);
 
 };
 

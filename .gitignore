@@ -1,0 +1,11 @@
+# Ignore build directory
+build/
+
+# Ignore all .out files
+*.out
+
+# Ignore text files
+*.txt
+
+# Ignore DadeNegar
+DadeNegar
