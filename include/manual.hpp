@@ -68,4 +68,10 @@ namespace Parse {
     const char WORD_DELIMITER = ' ';
 }
 
+namespace Operators {
+    const string EQUAL = "=";
+    const string NOT_EQUAL = "!=";
+    const string LESS_THAN = "<";
+}
+
 #endif

@@ -32,3 +32,8 @@ void DadeNegar::insertToTable(const string& table_name, const vector<vector<stri
     auto table = tables.find(table_name)->second;
     (*table).insertData(table_data);
 }
+
+void DadeNegar::updateTable(const string& table_name, const vector<string>& where_data, const vector<string>& set_data) {
+    auto table = tables.find(table_name)->second;
+    (*table).update(where_data, set_data);
+}

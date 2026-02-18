@@ -28,10 +28,12 @@ class Table {
         vector<shared_ptr<FieldSchema>> fields;
         vector<shared_ptr<Record>> records;
 
+        bool hasRecordWithCondition(const string& field_type, const string& field_name, const string& value, const string& op);
     public:
         Table(const string& table_name,const vector<vector<string>>& table_data);
         virtual void insertData(const vector<vector<string>>& data);
-        
+        void update(const vector<string>& where_data, const vector<string>& set_data);
+
         void printFields() {
             for(auto& i : fields)
                 cout << i->name << " " << i->type << " " << i->required << endl;

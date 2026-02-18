@@ -121,7 +121,7 @@ void CliHandler::handleUpdateTable(istringstream& iss) {
         set_data.push_back(token);
     }
 
-    // data_base->updateTable(table_name, where_data, set_data);
+    data_base->updateTable(table_name, where_data, set_data);
     cout << Responses::Successes::RECORD_UPDATED_MSG << endl;
 }
 

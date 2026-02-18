@@ -14,6 +14,7 @@ class DadeNegar {
         void createEnhancedTable(const string& table_name,const vector<vector<string>>& table_data);
         void dropTable(const string& table_name);
         void insertToTable(const string& table_name, const vector<vector<string>>& table_data);
+        void updateTable(const string& table_name, const vector<string>& where_data, const vector<string>& set_data);
 };
 
 #endif

@@ -77,3 +77,81 @@ void EnhancedTable::insertData(const vector<vector<string>>& data) {
     records.push_back(record);
     printValues(); //test
 }
+
+bool Table::hasRecordWithCondition(const string& field_type, const string& field_name, const string& value, const string& op) {
+    for (const auto& record : records) {
+
+        auto it = record->find(field_name);
+        if (it == record->end())
+            continue;
+
+        const string& recordValueStr = it->second;
+
+        if (field_type == "int") {
+            int recordValue;
+            int inputValue;
+            recordValue = stoi(recordValueStr);
+            inputValue  = stoi(value);
+
+            if (op == Operators::EQUAL) {
+                if (recordValue == inputValue)
+                    return true;
+            }
+            else if (op == Operators::NOT_EQUAL) {
+                if (recordValue != inputValue) 
+                    return true;
+            }
+            else if (op == Operators::LESS_THAN) {
+                if (recordValue < inputValue) 
+                    return true;
+            }
+            else {
+                throw UnknownCommand();
+            }
+        }
+
+        else if (field_type == "string") {
+            if (op == Operators::EQUAL) {
+                if (recordValueStr == value) 
+                    return true;
+            }
+            else if (op == Operators::NOT_EQUAL) {
+                if (recordValueStr != value) 
+                    return true;
+            }
+            else if (op == Operators::LESS_THAN) {
+                if (recordValueStr < value) 
+                    return true;
+            }
+            else {
+                throw UnknownCommand();
+            }
+        }
+
+        else {
+            throw UnknownCommand();
+        }
+    }
+
+    return false;
+}
+
+void Table::update(const vector<string>& where_data, const vector<string>& set_data) {
+    string field_name = set_data[0];
+    string field_val = set_data[1];
+    string lhs = where_data[0];
+    string rhs = where_data[2];
+    string op = where_data[1];
+
+    auto it = std::find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
+            return field->name == field_name;
+        }
+    );
+    string field_type = (*it)->type;
+
+    for(auto& record : records) {
+        if(hasRecordWithCondition(field_type, lhs, rhs, op)) {
+            record->at(field_name) = field_val;
+        }
+    }
+}
