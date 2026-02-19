@@ -34,6 +34,37 @@ class Table {
         virtual void insertData(const vector<vector<string>>& data);
         void update(const vector<string>& where_data, const vector<string>& set_data);
         vector<vector<string>> search(const vector<string>& from_data, const vector<string>& where_data);
+
+        void printFields() {
+            for(auto& i : fields)
+                cout << i->name << " " << i->type << " " << i->required << endl;
+        }
+
+        void printValues() const {
+            if(records.empty()) {
+                cout << "[Table is empty]" << endl;
+                return;
+            }
+
+            cout << "---- Table Values ----" << endl;
+
+            int rowIndex = 0;
+            for(const auto& record : records) {
+                cout << "Row " << rowIndex++ << ":" << endl;
+
+                for(const auto& field : fields) {
+                    auto it = record->find(field->name);
+
+                    cout << "  " << field->name << " = ";
+                    if(it != record->end())
+                        cout << it->second;
+                    else
+                        cout << "(null)";
+                    cout << endl;
+                }
+            }
+            cout << "----------------------" << endl;
+        }
 };
 
 class EnhancedTable : public Table {

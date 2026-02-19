@@ -42,6 +42,7 @@ void Table::insertData(const vector<vector<string>>& data) {
             throw MissingRequiredFieldValueException();
     }
     records.push_back(record);
+    printValues(); // test
 }
 
 void EnhancedTable::insertData(const vector<vector<string>>& data) {
@@ -70,6 +71,7 @@ void EnhancedTable::insertData(const vector<vector<string>>& data) {
             throw MissingRequiredFieldValueException();
     }
     records.push_back(record);
+    printValues(); // test
 }
 
 bool Table::doesRecordMatch(const shared_ptr<Record> record, const string& field_type, const string& field_name, const string& value, const string& op) {
@@ -146,14 +148,15 @@ void Table::update(const vector<string>& where_data, const vector<string>& set_d
             (*record)[field_name] = field_val;
         }
     }
+    printValues(); // test
 }
 
 vector<vector<string>> Table::search(const vector<string>& from_data, const vector<string>& where_data) {
-    
     vector<vector<string>> data;
     string lhs = where_data[0];
     string rhs = where_data[2];
     string op = where_data[1];
+    sortBy(lhs);
     auto it = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
             return field->name == lhs;
         }
