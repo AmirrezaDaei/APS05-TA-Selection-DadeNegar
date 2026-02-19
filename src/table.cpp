@@ -1,7 +1,6 @@
 #include "table.hpp"
 
-Table::Table(const string& table_name,const vector<vector<string>>& table_data) {
-    name = table_name;
+Table::Table(const string& table_name, const vector<vector<string>>& table_data) {
     set<string> seen_field_names;
     for(const auto& field_data : table_data) {
         if(seen_field_names.count(field_data[0]))
@@ -11,7 +10,6 @@ Table::Table(const string& table_name,const vector<vector<string>>& table_data) 
         shared_ptr<FieldSchema> field = make_shared<FieldSchema>(field_data[0], field_data[1], field_data[2]);
         fields.push_back(field);
     }
-    printFields(); //test
 }
 
 EnhancedTable::EnhancedTable(const string& table_name,const vector<vector<string>>& table_data) : Table(table_name, table_data) {
@@ -24,17 +22,16 @@ EnhancedTable::EnhancedTable(const string& table_name,const vector<vector<string
 } 
 
 void Table::insertData(const vector<vector<string>>& data) {
-    // cout << "=====Table=====" << endl;
     auto record = make_shared<Record>();
     for(const auto& pair : data) {
         const string& field_name = pair[0];
         const string& value = pair[1];
-        auto fieldIt = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
+        auto fieldـit = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
                 return field->name == field_name;
             }
         );
 
-        if((*fieldIt)->required && value.empty()) 
+        if((*fieldـit)->required && value.empty()) 
             throw MissingRequiredFieldValueException();
 
         (*record)[field_name] = value;
@@ -45,20 +42,18 @@ void Table::insertData(const vector<vector<string>>& data) {
             throw MissingRequiredFieldValueException();
     }
     records.push_back(record);
-    printValues(); //test
 }
 
 void EnhancedTable::insertData(const vector<vector<string>>& data) {
-    // cout << "=====EnhancedTable=====" << endl;
     auto record = make_shared<Record>();
     for(const auto& pair : data) {
         const string& field_name = pair[0];
         const string& value = pair[1];
-        auto fieldIt = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
+        auto fieldـit = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
                 return field->name == field_name;
             }
         );
-        if((*fieldIt)->required) {
+        if((*fieldـit)->required) {
             for(const auto& record : records) {
                 if(value == record->at(field_name))
                     throw DuplicateRequiredFieldValueException();
@@ -75,24 +70,17 @@ void EnhancedTable::insertData(const vector<vector<string>>& data) {
             throw MissingRequiredFieldValueException();
     }
     records.push_back(record);
-    printValues(); //test
 }
 
-bool Table::hasRecordWithCondition(const string& field_type, const string& field_name, const string& value, const string& op) {
-    for (const auto& record : records) {
-
-        auto it = record->find(field_name);
-        if (it == record->end())
-            continue;
-
-        const string& recordValueStr = it->second;
-
+bool Table::doesRecordMatch(const shared_ptr<Record> record, const string& field_type, const string& field_name, const string& value, const string& op) {
+    try {
+        const string& recordValueStr = record->at(field_name);
         if (field_type == "int") {
             int recordValue;
             int inputValue;
             recordValue = stoi(recordValueStr);
             inputValue = stoi(value);
-
+    
             if (op == Operators::EQUAL) {
                 if (recordValue == inputValue)
                     return true;
@@ -109,7 +97,7 @@ bool Table::hasRecordWithCondition(const string& field_type, const string& field
                 throw UnknownCommand();
             }
         }
-
+    
         else if (field_type == "string") {
             if (op == Operators::EQUAL) {
                 if (recordValueStr == value) 
@@ -127,13 +115,17 @@ bool Table::hasRecordWithCondition(const string& field_type, const string& field
                 throw UnknownCommand();
             }
         }
-
+    
         else {
             throw UnknownCommand();
         }
+    
+        return false;
+    }
+    catch (const out_of_range&) {
+        return false;
     }
 
-    return false;
 }
 
 void Table::update(const vector<string>& where_data, const vector<string>& set_data) {
@@ -143,33 +135,32 @@ void Table::update(const vector<string>& where_data, const vector<string>& set_d
     string rhs = where_data[2];
     string op = where_data[1];
 
-    auto it = std::find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
+    auto it = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
             return field->name == field_name;
         }
     );
     string field_type = (*it)->type;
 
     for(auto& record : records) {
-        if(hasRecordWithCondition(field_type, lhs, rhs, op)) {
-            record->at(field_name) = field_val;
+        if(doesRecordMatch(record ,field_type, lhs, rhs, op)) {
+            (*record)[field_name] = field_val;
         }
     }
-    printValues(); //test
 }
 
 vector<vector<string>> Table::search(const vector<string>& from_data, const vector<string>& where_data) {
+    
     vector<vector<string>> data;
     string lhs = where_data[0];
     string rhs = where_data[2];
     string op = where_data[1];
-    auto it = std::find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
+    auto it = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& field) {
             return field->name == lhs;
         }
     );
     string field_type = (*it)->type;
-    cout << "field_type: " << field_type << endl;
     for(const auto& record : records) {
-        if(hasRecordWithCondition(field_type, lhs, rhs, op)) {
+        if(doesRecordMatch(record, field_type, lhs, rhs, op)) {
             vector<string> row;
             for (const auto& request : from_data) {
                 try {
@@ -185,4 +176,30 @@ vector<vector<string>> Table::search(const vector<string>& from_data, const vect
     if(data.empty())
         throw RecordMismatchException();
     return data;
+}
+
+void EnhancedTable::sortBy(const string& field_name) {
+    auto fieldـit = find_if(fields.begin(), fields.end(), [&](const shared_ptr<FieldSchema>& f) {
+            return f->name == field_name;
+        }
+    );
+
+    string field_type = (*fieldـit)->type;
+
+    sort(records.begin(), records.end(), [&](const shared_ptr<Record>& a, const shared_ptr<Record>& b) {
+            auto itA = a->find(field_name);
+            auto itB = b->find(field_name);
+
+            if (itA == a->end() && itB == b->end())
+                return false;
+            if (itA == a->end())
+                return false;
+            if (itB == b->end())
+                return true;
+            if (field_type == "int") 
+                return stoi(itA->second) < stoi(itB->second);
+
+            return itA->second < itB->second;
+        }
+    );
 }
